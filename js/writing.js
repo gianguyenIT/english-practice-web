@@ -1,0 +1,229 @@
+let writingData = [];
+let currentEssay = null;
+
+// Trạng thái gợi ý Tiếng Việt
+let viSentences = [];
+let viRevealedCount = 0;
+
+// Trạng thái gợi ý Tiếng Anh (theo từng vị trí từ trong bài mẫu)
+let lastHintWordIndex = null;
+let hintRevealFullForCurrentIndex = false;
+
+async function loadWritingData() {
+  const res = await fetch("data/writing.json");
+  writingData = await res.json();
+  initWriting();
+}
+
+function renderParagraphsHtml(text) {
+  const paragraphs = (text || "")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (paragraphs.length === 0) return "";
+  return paragraphs.map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+}
+
+function parseVietnameseSentences(viText) {
+  if (!viText || !viText.trim()) return [];
+  // Tách theo dòng trống hoặc dấu kết thúc câu (. ! ?) giữ dấu câu
+  const parts = viText
+    .split(/\n\s*\n|(?<=[.!?…])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return parts;
+}
+
+function initWriting() {
+  const randomList = getRandomItems(writingData, 1);
+  currentEssay = randomList[0];
+
+  document.getElementById("writing-topic").textContent = currentEssay.topic;
+  document.getElementById("writing-sample-text").innerHTML =
+    renderParagraphsHtml(currentEssay.sample);
+  document.getElementById("writing-input").value = "";
+
+  // Reset gợi ý Tiếng Việt
+  viSentences = parseVietnameseSentences(currentEssay.vietnamese);
+  viRevealedCount = 0;
+  document.getElementById("vi-hint-box").classList.add("d-none");
+  document.getElementById("vi-hint-content").innerHTML = "";
+  document.getElementById("vi-hint-progress").textContent =
+    `0/${viSentences.length} câu`;
+
+  // Reset gợi ý Tiếng Anh
+  lastHintWordIndex = null;
+  hintRevealFullForCurrentIndex = false;
+  document.getElementById("en-hint-box").classList.add("d-none");
+  document.getElementById("en-hint-content").innerHTML = "";
+
+  // Ẩn khung bài mẫu và kết quả cũ
+  document.getElementById("writing-sample-box").classList.add("d-none");
+  document.getElementById("writing-result-box").classList.add("d-none");
+}
+
+function showVietnameseHint() {
+  const box = document.getElementById("vi-hint-box");
+  const contentEl = document.getElementById("vi-hint-content");
+  const progressEl = document.getElementById("vi-hint-progress");
+
+  box.classList.remove("d-none");
+
+  if (viSentences.length === 0) {
+    contentEl.innerHTML =
+      '<span class="text-muted">Chưa có bản dịch tiếng Việt cho bài viết này trong <code>data/writing.json</code>.</span>';
+    progressEl.textContent = "0/0 câu";
+    return;
+  }
+
+  if (viRevealedCount < viSentences.length) {
+    viRevealedCount++;
+  }
+
+  const visibleList = viSentences.slice(0, viRevealedCount);
+  contentEl.innerHTML = visibleList
+    .map(
+      (sentence, idx) =>
+        `<p class="mb-2"><strong>Câu ${idx + 1}:</strong> ${sentence}</p>`,
+    )
+    .join("");
+
+  progressEl.textContent = `${viRevealedCount}/${viSentences.length} câu`;
+}
+
+// Chuẩn hóa từ để so sánh (bỏ dấu câu hai đầu, đưa về chữ thường)
+function normalizeWord(w) {
+  return w.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, "").toLowerCase();
+}
+
+// Tạo dạng ẩn: chữ cái đầu + số "_" bằng số chữ cái còn lại + dấu phẩy (nếu có)
+function formatMaskedWord(rawWord) {
+  const hasComma = rawWord.includes(",");
+  const lettersOnly = rawWord.replace(/[^a-zA-Z]/g, "");
+
+  if (lettersOnly.length === 0) {
+    return rawWord;
+  }
+
+  const firstChar = lettersOnly[0];
+  const underscores = "_".repeat(Math.max(0, lettersOnly.length - 1));
+  return `${firstChar}${underscores}${hasComma ? "," : ""}`;
+}
+
+function showEnglishHint() {
+  const box = document.getElementById("en-hint-box");
+  const contentEl = document.getElementById("en-hint-content");
+  const userText = document.getElementById("writing-input").value;
+
+  box.classList.remove("d-none");
+
+  const sampleWords = currentEssay.sample.trim().split(/\s+/).filter(Boolean);
+  const userWords = userText.trim()
+    ? userText.trim().split(/\s+/).filter(Boolean)
+    : [];
+
+  // Tìm vị trí từ đầu tiên chưa khớp hoặc chưa viết tới
+  let targetIndex = 0;
+  let isMismatch = false;
+
+  while (targetIndex < sampleWords.length && targetIndex < userWords.length) {
+    if (
+      normalizeWord(userWords[targetIndex]) ===
+      normalizeWord(sampleWords[targetIndex])
+    ) {
+      targetIndex++;
+    } else {
+      isMismatch = true;
+      break;
+    }
+  }
+
+  // Trường hợp đã viết hết toàn bộ bài mẫu chính xác
+  if (targetIndex >= sampleWords.length && !isMismatch) {
+    lastHintWordIndex = null;
+    hintRevealFullForCurrentIndex = false;
+    contentEl.innerHTML =
+      '<span class="text-success fw-semibold">🎉 Phần nội dung bạn viết đã khớp tới hết bài mẫu!</span>';
+    return;
+  }
+
+  // Nếu bấm gợi ý trên cùng vị trí từ hiện tại -> mở khóa hiện đầy đủ từ
+  if (lastHintWordIndex === targetIndex) {
+    hintRevealFullForCurrentIndex = true;
+  } else {
+    lastHintWordIndex = targetIndex;
+    hintRevealFullForCurrentIndex = false;
+  }
+
+  const targetRawWord = sampleWords[targetIndex];
+  const displayWord = hintRevealFullForCurrentIndex
+    ? targetRawWord
+    : formatMaskedWord(targetRawWord);
+
+  const statusText = isMismatch
+    ? `<span class="text-danger fw-semibold">Bạn đang viết sai tại từ thứ ${targetIndex + 1}</span> (đang gõ: "<code>${userWords[targetIndex]}</code>"). Từ đúng cần viết là:`
+    : `<span class="text-primary fw-semibold">Từ tiếp theo cần viết (từ thứ ${targetIndex + 1}):</span>`;
+
+  const actionNote = hintRevealFullForCurrentIndex
+    ? '<div class="small text-muted mt-1">Đã hiển thị đầy đủ từ gợi ý.</div>'
+    : '<div class="small text-muted mt-1">Bấm <strong>Gợi ý Tiếng Anh</strong> thêm lần nữa nếu bạn cần hiện đầy đủ từ này.</div>';
+
+  contentEl.innerHTML = `
+    <div>${statusText}</div>
+    <div class="fs-5 fw-bold font-monospace mt-1 text-dark">${displayWord}</div>
+    ${actionNote}
+  `;
+}
+
+function toggleSampleEssay() {
+  const box = document.getElementById("writing-sample-box");
+  box.classList.toggle("d-none");
+}
+
+function checkWritingEssay() {
+  const userText = document.getElementById("writing-input").value.trim();
+  if (!userText) {
+    alert("Vui lòng nhập bài luận của bạn trước khi kiểm tra!");
+    return;
+  }
+
+  const sampleText = currentEssay.sample.trim();
+  const diff = Diff.diffWords(sampleText, userText);
+  const resultContainer = document.getElementById("writing-result");
+  resultContainer.innerHTML = "";
+
+  let errorCount = 0;
+
+  diff.forEach((part) => {
+    const span = document.createElement("span");
+
+    if (part.added) {
+      span.className =
+        "bg-danger text-white text-decoration-line-through px-1 mx-1 rounded";
+      span.textContent = part.value;
+      errorCount++;
+    } else if (part.removed) {
+      span.className = "bg-warning text-dark fw-bold px-1 mx-1 rounded";
+      span.textContent = `[Thiếu: ${part.value.trim()}]`;
+      errorCount++;
+    } else {
+      span.className = "text-success fw-medium";
+      span.textContent = part.value;
+    }
+
+    resultContainer.appendChild(span);
+  });
+
+  const scoreEl = document.getElementById("writing-score");
+  if (errorCount === 0) {
+    scoreEl.innerHTML =
+      '<span class="text-success">🎉 Xuất sắc! Bạn đã viết lại chính xác 100% so với bài mẫu.</span>';
+  } else {
+    scoreEl.innerHTML = `<span class="text-danger">⚠️ Phát hiện ${errorCount} điểm sai lệch (thiếu, thừa hoặc sai chính tả/dấu câu).</span>`;
+  }
+
+  document.getElementById("writing-result-box").classList.remove("d-none");
+}
+
+loadWritingData();
