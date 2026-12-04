@@ -2,16 +2,19 @@ let readingData = [];
 let currentReadingSets = [];
 
 async function loadReadingData() {
-  const res = await fetch('data/reading.json');
-  readingData = await res.json();
-  initReading();
+  try {
+    const res = await fetch('data/reading.json');
+    readingData = await res.json();
+    initReading();
+  } catch (err) {
+    console.error('Lỗi tải reading.json:', err);
+  }
 }
 
 function initReading() {
   const container = document.getElementById('reading-container');
   container.innerHTML = '';
 
-  // Lấy ngẫu nhiên tối đa 3 bài từ nguồn và tự động đục 10 chỗ trống ngẫu nhiên
   const selected = getRandomItems(readingData, 3);
   currentReadingSets = selected.map(item => ({
     ...item,
@@ -20,9 +23,8 @@ function initReading() {
 
   currentReadingSets.forEach((item, setIdx) => {
     const card = document.createElement('div');
-    card.className = 'card shadow-sm mb-4';
+    card.className = 'card';
 
-    // Render đoạn văn với 10 chỗ trống ngẫu nhiên
     const passageHtml = item.tokens
       .map(token => {
         if (!token.isBlank) return token.text;
@@ -30,7 +32,6 @@ function initReading() {
       })
       .join(' ');
 
-    // Render 10 câu hỏi lựa chọn ngẫu nhiên tương ứng
     const blanks = item.tokens.filter(t => t.isBlank);
     const questionsHtml = blanks
       .map(blank => {
@@ -39,30 +40,32 @@ function initReading() {
           .join('');
 
         return `
-          <div class="col-md-6 mb-2">
-            <div class="input-group input-group-sm">
-              <span class="input-group-text fw-bold">Câu (${blank.number})</span>
-              <select class="form-select" id="R-${setIdx}-${blank.number}">
-                <option value="">-- Chọn từ --</option>
-                ${optionsHtml}
-              </select>
-              <span class="input-group-text d-none" id="R-feedback-${setIdx}-${blank.number}"></span>
-            </div>
+          <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-2.5">
+            <span class="shrink-0 rounded-lg bg-white px-2.5 py-1.5 font-mono text-xs font-bold text-slate-700 ring-1 ring-slate-200">
+              Câu (${blank.number})
+            </span>
+            <select class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-800 focus:border-brand-500 focus:outline-none" id="R-${setIdx}-${blank.number}">
+              <option value="">-- Chọn từ --</option>
+              ${optionsHtml}
+            </select>
+            <span class="shrink-0 rounded-lg px-2 py-1 font-mono text-xs font-bold hidden" id="R-feedback-${setIdx}-${blank.number}"></span>
           </div>
         `;
       })
       .join('');
 
     card.innerHTML = `
-      <div class="card-header bg-white fw-bold text-primary d-flex justify-content-between align-items-center">
-        <span>${item.title}</span>
-        <span class="badge bg-info text-dark" id="R-score-${setIdx}">Chưa chấm điểm</span>
+      <div class="card-header">
+        <span class="text-slate-900">${item.title}</span>
+        <span class="rounded-full bg-slate-200/80 px-3 py-1 text-xs font-bold text-slate-700" id="R-score-${setIdx}">Chưa chấm điểm</span>
       </div>
-      <div class="card-body">
-        <div class="passage-text p-3 bg-light border rounded mb-3">${passageHtml}</div>
-        <div class="row">${questionsHtml}</div>
-        <div class="mt-3">
-          <button class="btn btn-primary btn-sm" onclick="checkReading(${setIdx})">Chấm điểm bài đọc</button>
+      <div class="card-body space-y-4">
+        <div class="passage-text rounded-xl border border-slate-200 bg-slate-50/70 p-4">${passageHtml}</div>
+        <div class="grid grid-cols-1 gap-2.5 md:grid-cols-2">${questionsHtml}</div>
+        <div>
+          <button type="button" onclick="checkReading(${setIdx})" class="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-700">
+            <i class="bi bi-check2-circle"></i>Chấm điểm bài đọc
+          </button>
         </div>
       </div>
     `;
@@ -81,20 +84,28 @@ function checkReading(setIdx) {
     const userChoice = selectEl.value.toLowerCase();
     const rightAns = blank.answer.toLowerCase();
 
-    feedbackEl.classList.remove('d-none', 'bg-success', 'bg-danger', 'text-white');
+    feedbackEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
     if (userChoice === rightAns) {
       feedbackEl.textContent = '✓';
-      feedbackEl.classList.add('bg-success', 'text-white');
+      feedbackEl.classList.add('bg-emerald-100', 'text-emerald-800');
       correctCount++;
     } else {
       feedbackEl.textContent = `✗ (${blank.answer})`;
-      feedbackEl.classList.add('bg-danger', 'text-white');
+      feedbackEl.classList.add('bg-rose-100', 'text-rose-800');
     }
   });
 
   const scoreBadge = document.getElementById(`R-score-${setIdx}`);
   scoreBadge.textContent = `Đúng: ${correctCount}/${blanks.length}`;
-  scoreBadge.className = `badge ${correctCount === blanks.length ? 'bg-success' : 'bg-warning text-dark'}`;
+  scoreBadge.className = `rounded-full px-3 py-1 text-xs font-bold ${
+    correctCount === blanks.length
+      ? 'bg-emerald-100 text-emerald-800'
+      : 'bg-amber-100 text-amber-900'
+  }`;
+
+  if (correctCount === blanks.length && blanks.length > 0 && typeof celebrateSuccess === 'function') {
+    celebrateSuccess('Reading tuyệt đối!');
+  }
 }
 
 loadReadingData();
