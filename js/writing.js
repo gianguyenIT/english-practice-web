@@ -227,3 +227,22 @@ function checkWritingEssay() {
 }
 
 loadWritingData();
+
+function celebrateSuccess(titleText = "Hoàn hảo!") {
+  if (typeof confetti === "function") {
+    confetti({
+      particleCount: 70,
+      spread: 68,
+      origin: { y: 0.7 },
+    });
+  }
+  if (typeof Swal !== "undefined") {
+    Swal.fire({
+      icon: "success",
+      title: titleText,
+      text: "Bạn đã hoàn thành chính xác toàn bộ nội dung!",
+      timer: 1800,
+      showConfirmButton: false,
+    });
+  }
+}
