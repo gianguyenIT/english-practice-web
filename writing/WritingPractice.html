@@ -136,7 +136,7 @@
       vertical-align: middle;
     }
     .essay-paragraphs p + p {
-      margin-top: 1rem;
+      margin-top: 0.85rem;
     }
   </style>
 </head>
@@ -144,7 +144,7 @@
 
   <!-- Shared Top Navigation Shell -->
   <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
-    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-3">
+    <div class="w-full max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-3">
       <a href="../home/TrangChu.html" class="flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded shrink-0">
         <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shrink-0">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
@@ -168,15 +168,13 @@
     </div>
   </header>
 
-  <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-8 flex flex-col gap-6">
+  <main class="flex-1 w-full max-w-[1600px] mx-auto px-4 lg:px-8 py-6 flex flex-col gap-5">
 
     <!-- Page Header & Random Prompt Button -->
     <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div class="flex flex-col gap-1">
         <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Writing: Viết luận & Bắt lỗi</h1>
-        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-          Dùng phím tắt ngay khi gõ để mở gợi ý mà không cần dùng chuột.
-        </p>
+        
       </div>
       <button id="btn-random-essay" type="button" class="shrink-0 self-start sm:self-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">shuffle</span>
@@ -185,63 +183,21 @@
     </section>
 
     <!-- Selected Essay Prompt Card -->
-    <section aria-label="Đề bài luận được chọn" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary/30 dark:border-dark-primary/40 p-6 flex flex-col gap-2.5">
+    <section aria-label="Đề bài luận được chọn" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary/30 dark:border-dark-primary/40 p-5 flex flex-col gap-2">
       <div class="flex items-center justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary dark:text-dark-primary tracking-wide uppercase">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_quote</span>
           <span>Đề bài luận</span>
         </span>
-        <span id="essay-index-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-label-md">Đề #1 / 3</span>
+        <span id="essay-index-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-label-md">Đề #1 / 1</span>
       </div>
       <h2 id="essay-prompt-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
         Đang tải đề bài...
       </h2>
     </section>
 
-    <!-- 3 Hint & Sample Action Pills + Keyboard Shortcuts Badges -->
-    <section aria-label="Công cụ gợi ý và bài mẫu" class="flex flex-wrap items-center gap-3">
-      <button id="btn-vi-hint" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-warning-container text-on-warning-container border border-warning/40 font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
-        <span>Gợi ý Tiếng Việt</span>
-        <kbd class="px-1.5 py-0.5 rounded bg-black/10 font-mono text-label-md">Alt+V</kbd>
-      </button>
-
-      <button id="btn-en-hint" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary/30 dark:border-dark-primary/30 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_fix_high</span>
-        <span>Gợi ý Tiếng Anh</span>
-        <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono text-label-md">Alt+E / Tab</kbd>
-      </button>
-
-      <button id="btn-toggle-sample" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
-        <span>Xem / Ẩn bài mẫu</span>
-        <kbd class="px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-label-md">Alt+S</kbd>
-      </button>
-    </section>
-
-    <!-- Rich Vietnamese Sentence-by-Sentence Hint Panel -->
-    <section id="vi-hint-panel" aria-label="Gợi ý nghĩa Tiếng Việt từng câu" class="hidden rounded-md bg-warning-container/60 dark:bg-dark-tertiary-container/30 border border-warning/40 dark:border-dark-tertiary/40 p-5 flex flex-col gap-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-on-warning-container dark:text-dark-tertiary">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
-          <h3 class="font-headline text-title-md">Gợi ý nghĩa Tiếng Việt (từng câu)</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="vi-sentence-counter" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-label-md font-bold">0/0 câu</span>
-          <button id="btn-reveal-next-vi" type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-warning/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
-            + Câu tiếp theo (Alt+V)
-          </button>
-          <button id="btn-hide-vi" type="button" class="px-2 py-1 rounded text-on-warning-container dark:text-dark-tertiary font-label text-label-md underline">
-            Ẩn
-          </button>
-        </div>
-      </div>
-
-      <ol id="vi-sentences-list" class="flex flex-col gap-2.5"></ol>
-    </section>
-
-    <!-- Rich English Next-Word Hint Strip (2-step reveal) -->
-    <section id="en-hint-panel" aria-label="Gợi ý từ Tiếng Anh tiếp theo" class="hidden rounded-md bg-light-secondary-container/70 dark:bg-dark-secondary-container/40 border border-light-primary/30 dark:border-dark-primary/30 p-5 flex flex-col gap-3">
+    <!-- English Next-Word Hint Strip (Appears when triggered) -->
+    <section id="en-hint-panel" aria-label="Gợi ý từ Tiếng Anh tiếp theo" class="hidden rounded-md bg-light-secondary-container/70 dark:bg-dark-secondary-container/40 border border-light-primary/30 dark:border-dark-primary/30 p-4 flex flex-col gap-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-light-on-secondary-container dark:text-dark-on-secondary-container">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_fix_high</span>
@@ -262,67 +218,120 @@
       <div id="en-hint-status" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <span id="next-word-preview" class="px-3.5 py-1.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-primary/40 dark:border-dark-primary/40 font-mono text-title-md text-light-primary dark:text-dark-primary font-bold tracking-wider"></span>
+        <span id="next-word-preview" class="px-3.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-primary/40 dark:border-dark-primary/40 font-mono text-title-md text-light-primary dark:text-dark-primary font-bold tracking-wider"></span>
         <span id="en-hint-subnote" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
       </div>
     </section>
 
-    <!-- User Essay Input Card -->
-    <section aria-label="Khung nhập bài luận" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-4">
-      <div class="flex items-center justify-between gap-2">
-        <label for="essay-textarea" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Nhập lại bài luận của bạn</label>
-        <span id="word-counter" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 từ</span>
+    <!-- Wide 2-Column Workspace: Left = Input & Diff | Right = Vietnamese Hints & Scrollable Sample Essay -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+      <!-- Left Column: Wide Input Card + Diff Result -->
+      <div class="flex flex-col gap-5">
+        <section aria-label="Khung nhập bài luận" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <label for="essay-textarea" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Nhập lại bài luận của bạn</label>
+            <span id="word-counter" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 từ</span>
+          </div>
+
+          <textarea id="essay-textarea" rows="8" placeholder="Nhập lại bài luận tiếng Anh của bạn tại đây... (Bấm Alt+V gợi ý tiếng Việt, Alt+E hoặc Tab gợi ý từ tiếng Anh, Ctrl+Enter kiểm tra lỗi)" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-4 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary focus:outline-none leading-relaxed"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-check-writing" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span>Kiểm tra & Bắt lỗi</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-white/20 font-mono text-label-md">Ctrl+Enter</kbd>
+            </button>
+
+            <button id="btn-clear-writing" type="button" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface underline">
+              Xóa viết lại
+            </button>
+          </div>
+        </section>
+
+        <!-- Diff Comparison Result Panel -->
+        <section id="diff-result-panel" aria-label="Kết quả đối chiếu bài mẫu" class="hidden rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Kết quả bắt lỗi so với bài mẫu</h3>
+            <div class="flex items-center gap-2">
+              <span id="accuracy-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-mono text-label-md">Chính xác: 0%</span>
+              <span id="error-count-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-mono text-label-md">0 lỗi</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-label-md font-label">
+            <span class="inline-flex items-center gap-1.5 text-light-on-surface dark:text-dark-on-surface"><span class="w-3 h-3 rounded-sm bg-light-error-container border border-light-error inline-block"></span> Từ sai / dư</span>
+            <span class="inline-flex items-center gap-1.5 text-light-on-surface dark:text-dark-on-surface"><span class="w-3 h-3 rounded-sm bg-warning-container border border-warning inline-block"></span> Từ bị thiếu (cần thêm)</span>
+          </div>
+
+          <div id="diff-output" class="essay-paragraphs font-body text-body-lg leading-loose text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-low dark:bg-dark-surface-container p-5 rounded border border-light-outline-variant dark:border-dark-outline-variant"></div>
+        </section>
       </div>
 
-      <textarea id="essay-textarea" rows="9" placeholder="Nhập lại bài luận tiếng Anh của bạn tại đây... (Bấm Alt+V gợi ý tiếng Việt, Alt+E hoặc Tab gợi ý từ tiếng Anh, Ctrl+Enter kiểm tra lỗi)" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-4 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary focus:outline-none leading-relaxed"></textarea>
+      <!-- Right Column: Action Pills + Vietnamese Hints + Compact Scrollable Sample Essay -->
+      <div class="flex flex-col gap-4">
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <button id="btn-check-writing" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
-          <span>Kiểm tra & Bắt lỗi</span>
-          <kbd class="px-1.5 py-0.5 rounded bg-white/20 font-mono text-label-md">Ctrl+Enter</kbd>
-        </button>
+        <!-- 3 Hint & Sample Action Pills -->
+        <section aria-label="Công cụ gợi ý và bài mẫu" class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-vi-hint" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-warning-container text-on-warning-container border border-warning/40 font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+            <span>Gợi ý Tiếng Việt</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-black/10 font-mono text-label-md">Alt+V</kbd>
+          </button>
 
-        <button id="btn-clear-writing" type="button" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface underline">
-          Xóa viết lại
-        </button>
+          <button id="btn-en-hint" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary/30 dark:border-dark-primary/30 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_fix_high</span>
+            <span>Gợi ý Tiếng Anh</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono text-label-md">Alt+E / Tab</kbd>
+          </button>
+
+          <button id="btn-toggle-sample" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            <span>Xem / Ẩn bài mẫu</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-label-md">Alt+S</kbd>
+          </button>
+        </section>
+
+        <!-- Vietnamese Sentence-by-Sentence Hint Panel -->
+        <section id="vi-hint-panel" aria-label="Gợi ý nghĩa Tiếng Việt từng câu" class="hidden rounded-md bg-warning-container/60 dark:bg-dark-tertiary-container/30 border border-warning/40 dark:border-dark-tertiary/40 p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-on-warning-container dark:text-dark-tertiary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+              <h3 class="font-headline text-title-md">Gợi ý nghĩa Tiếng Việt (từng câu)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="vi-sentence-counter" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-label-md font-bold">0/0 câu</span>
+              <button id="btn-reveal-next-vi" type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-warning/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                + Câu tiếp theo (Alt+V)
+              </button>
+              <button id="btn-hide-vi" type="button" class="px-2 py-1 rounded text-on-warning-container dark:text-dark-tertiary font-label text-label-md underline">
+                Ẩn
+              </button>
+            </div>
+          </div>
+
+          <ol id="vi-sentences-list" class="flex flex-col gap-2 max-h-44 overflow-y-auto pr-1 scroll-smooth"></ol>
+        </section>
+
+        <!-- Sample Essay Panel: ~50% height with internal scroll -->
+        <section id="sample-essay-panel" aria-label="Bài luận mẫu" class="hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-2 text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+              <h3 class="font-headline text-title-md">Bài luận mẫu</h3>
+            </div>
+            <span id="sample-word-count" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">0 từ</span>
+          </div>
+          <div id="sample-essay-text" class="essay-paragraphs font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed text-pretty max-h-48 overflow-y-auto pr-1 scroll-smooth"></div>
+        </section>
+
       </div>
-    </section>
-
-    <!-- Diff Comparison Result Panel -->
-    <section id="diff-result-panel" aria-label="Kết quả đối chiếu bài mẫu" class="hidden rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
-        <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Kết quả bắt lỗi so với bài mẫu</h3>
-        <div class="flex items-center gap-2">
-          <span id="accuracy-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-mono text-label-md">Chính xác: 0%</span>
-          <span id="error-count-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-mono text-label-md">0 lỗi</span>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-4 text-label-md font-label">
-        <span class="inline-flex items-center gap-1.5 text-light-on-surface dark:text-dark-on-surface"><span class="w-3 h-3 rounded-sm bg-light-error-container border border-light-error inline-block"></span> Từ sai / dư</span>
-        <span class="inline-flex items-center gap-1.5 text-light-on-surface dark:text-dark-on-surface"><span class="w-3 h-3 rounded-sm bg-warning-container border border-warning inline-block"></span> Từ bị thiếu (cần thêm)</span>
-      </div>
-
-      <div id="diff-output" class="essay-paragraphs font-body text-body-lg leading-loose text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-low dark:bg-dark-surface-container p-5 rounded border border-light-outline-variant dark:border-dark-outline-variant"></div>
-    </section>
-
-    <!-- Distinctive Sample Essay Panel (Hidden by default) -->
-    <section id="sample-essay-panel" aria-label="Bài luận mẫu" class="hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-light-outline-variant dark:border-dark-outline-variant">
-        <div class="flex items-center gap-2 text-light-primary dark:text-dark-primary">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
-          <h3 class="font-headline text-title-md">Bài luận mẫu</h3>
-        </div>
-        <span id="sample-word-count" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">0 từ</span>
-      </div>
-      <div id="sample-essay-text" class="essay-paragraphs font-body text-body-lg text-light-on-surface dark:text-dark-on-surface leading-relaxed text-pretty"></div>
-    </section>
+    </div>
 
   </main>
 
   <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
-    <div class="max-w-4xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+    <div class="w-full max-w-[1600px] mx-auto px-4 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
       <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Phím tắt: Alt+V (Gợi ý Việt) · Alt+E / Tab (Gợi ý Anh) · Alt+I (Chèn từ) · Alt+S (Bài mẫu) · Ctrl+Enter (Chấm bài)</span>
       <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Listening · Reading · Writing</span>
     </div>
@@ -343,7 +352,6 @@
     let revealedViCount = 0;
     let viSentencesList = [];
 
-    // Trạng thái gợi ý Tiếng Anh (2 bước trên cùng vị trí từ)
     let lastHintWordIndex = null;
     let revealFullHint = false;
     let currentTargetWord = '';
@@ -370,7 +378,6 @@
       return w.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '').toLowerCase();
     }
 
-    // Chỉ tính chữ cái cho dấu "_" và giữ dấu phẩy nếu có
     function formatMaskedWord(rawWord) {
       const hasComma = rawWord.includes(',');
       const lettersOnly = rawWord.replace(/[^a-zA-Z]/g, '');
@@ -397,7 +404,7 @@
         .filter(Boolean);
     }
 
-    function renderViHints() {
+    function renderViHints({ scrollToLatest = false } = {}) {
       const total = viSentencesList.length;
       const shown = Math.min(revealedViCount, total);
       document.getElementById('vi-sentence-counter').textContent = `${shown}/${total} câu`;
@@ -407,10 +414,22 @@
         return;
       }
       list.innerHTML = viSentencesList.slice(0, shown).map((s, idx) => `
-        <li class="rounded bg-light-surface-container-lowest/80 dark:bg-dark-surface-container/80 border border-warning/30 px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        <li class="rounded bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 border border-warning/30 px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
           <strong class="font-headline text-on-warning-container dark:text-dark-tertiary mr-1.5">Câu ${idx + 1}:</strong>${s}
         </li>
       `).join('');
+
+      if (scrollToLatest && list.lastElementChild) {
+        list.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function resetVietnameseHints({ hidePanel = true } = {}) {
+      revealedViCount = 0;
+      renderViHints({ scrollToLatest: false });
+      if (hidePanel) {
+        document.getElementById('vi-hint-panel').classList.add('hidden');
+      }
     }
 
     function triggerVietnameseHint() {
@@ -419,7 +438,7 @@
       if (revealedViCount < viSentencesList.length) {
         revealedViCount++;
       }
-      renderViHints();
+      renderViHints({ scrollToLatest: true });
     }
 
     function triggerEnglishHint() {
@@ -488,7 +507,6 @@
       const sampleWords = tokenize(essay.sample);
       const userWords = tokenize(textarea.value);
 
-      // Nếu đang có từ gõ sai ở cuối thì thay thế từ sai đó bằng từ đúng
       if (lastHintWordIndex !== null && lastHintWordIndex < userWords.length) {
         userWords[lastHintWordIndex] = sampleWords[lastHintWordIndex];
         textarea.value = userWords.join(' ') + ' ';
@@ -512,7 +530,7 @@
       currentEssayIndex = Math.floor(Math.random() * essays.length);
       const essay = essays[currentEssayIndex];
       viSentencesList = parseViSentences(essay.vietnamese);
-      revealedViCount = 0;
+
       lastHintWordIndex = null;
       revealFullHint = false;
       currentTargetWord = '';
@@ -524,11 +542,10 @@
 
       textarea.value = '';
       document.getElementById('word-counter').textContent = '0 từ';
-      document.getElementById('vi-hint-panel').classList.add('hidden');
       document.getElementById('en-hint-panel').classList.add('hidden');
       document.getElementById('sample-essay-panel').classList.add('hidden');
       document.getElementById('diff-result-panel').classList.add('hidden');
-      renderViHints();
+      resetVietnameseHints({ hidePanel: true });
     }
 
     function diffWords(sampleWords, userWords) {
@@ -588,7 +605,6 @@
       document.getElementById('diff-result-panel').classList.remove('hidden');
     }
 
-    // Gắn sự kiện click nút
     textarea.addEventListener('input', () => {
       const count = tokenize(textarea.value).length;
       document.getElementById('word-counter').textContent = `${count} từ`;
@@ -618,54 +634,42 @@
       document.getElementById('word-counter').textContent = '0 từ';
       document.getElementById('diff-result-panel').classList.add('hidden');
       document.getElementById('en-hint-panel').classList.add('hidden');
+      resetVietnameseHints({ hidePanel: true });
       textarea.focus();
     });
 
-    // Hệ thống phím tắt toàn trang Writing
     document.addEventListener('keydown', (e) => {
-      // Alt + V: Gợi ý Tiếng Việt từng câu
       if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyV') {
         e.preventDefault();
         triggerVietnameseHint();
         return;
       }
-
-      // Alt + E: Gợi ý Tiếng Anh (lần 1 ẩn ký tự, lần 2 hiện full)
       if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyE') {
         e.preventDefault();
         triggerEnglishHint();
         return;
       }
-
-      // Alt + I: Chèn từ gợi ý hiện tại vào bài viết
       if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyI') {
         e.preventDefault();
         insertCurrentHintWord();
         return;
       }
-
-      // Alt + S: Xem / Ẩn bài mẫu
       if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyS') {
         e.preventDefault();
         toggleSamplePanel();
         return;
       }
-
-      // Ctrl + Enter (hoặc Cmd + Enter): Kiểm tra & Bắt lỗi
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
         e.preventDefault();
         checkWriting();
         return;
       }
-
-      // Phím Tab khi đang gõ trong ô textarea -> kích hoạt Gợi ý Tiếng Anh nhanh
       if (e.key === 'Tab' && !e.shiftKey && !e.altKey && !e.ctrlKey && document.activeElement === textarea) {
         e.preventDefault();
         triggerEnglishHint();
       }
     });
 
-    // Theme toggle logic
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       document.documentElement.classList.toggle('dark', isDark);

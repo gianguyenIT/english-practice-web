@@ -150,10 +150,10 @@
         if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet">
     <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
         rel="stylesheet">
     <style>
         .material-symbols-outlined {
@@ -167,6 +167,14 @@
             direction: ltr;
             vertical-align: middle;
         }
+        .inline-cloze-select {
+            padding-top: 0.1rem;
+            padding-bottom: 0.1rem;
+            padding-left: 0.45rem;
+            padding-right: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
     </style>
 </head>
 
@@ -177,7 +185,7 @@
     <!-- Shared Top Navigation Shell -->
     <header
         class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
-        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-3">
+        <div class="w-full max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="../home/TrangChu.html"
                 class="flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded shrink-0">
                 <span
@@ -219,11 +227,11 @@
         </div>
     </header>
 
-    <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-8 flex flex-col gap-6">
+    <main class="flex-1 w-full max-w-[1600px] mx-auto px-4 lg:px-8 py-6 flex flex-col gap-5">
 
         <!-- Sub-mode Bar (Active Cloze + 2 Upcoming Modes) -->
         <section aria-label="Chế độ luyện Reading"
-            class="flex flex-wrap items-center gap-2 pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+            class="flex flex-wrap items-center gap-2 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
             <span
                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
                 <span data-design-text-token="label-lg">Trắc nghiệm điền từ vào chỗ trống</span>
@@ -249,10 +257,6 @@
             <div class="flex flex-col gap-1">
                 <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface"
                     data-design-text-token="headline-lg">Reading: Điền từ vào chỗ trống</h1>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                    data-design-text-token="body-md">
-                    Lấy ngẫu nhiên 3 bài đọc và thay đổi vị trí 10 chỗ trống ngẫu nhiên mỗi lượt.
-                </p>
             </div>
             <button id="btn-shuffle-reading" data-component-id="button-with-icon" data-component-type="button"
                 data-component-variant="with-icon" type="button"
@@ -294,43 +298,39 @@
             </div>
         </section>
 
-        <!-- Reading Passage Sheet -->
-        <section aria-label="Nội dung bài đọc" data-component-id="card-elevated" data-component-type="card"
-            data-component-variant="outlined"
-            class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 sm:p-8 flex flex-col gap-4">
-            <h2 id="reading-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
-                data-design-text-token="title-lg">Bài 1: The Future of Remote Collaboration</h2>
+        <!-- Reading Passage Sheet with Inline Choice Dropdowns -->
+        <section aria-label="Nội dung bài đọc và chọn đáp án tại chỗ" data-component-id="card-elevated"
+            data-component-type="card" data-component-variant="outlined"
+            class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 sm:p-7 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="reading-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
+                    data-design-text-token="title-lg">Bài 1: The Future of Remote Collaboration</h2>
+                <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Chọn đáp án A–D trực tiếp tại ô (1) — (10)
+                </span>
+            </div>
+
             <div id="reading-passage-body"
-                class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface leading-relaxed text-pretty">
-                <!-- Rendered with (1) ... (10) randomized blank markers -->
-            </div>
-        </section>
-
-        <!-- 10 Multiple-Choice Cloze Questions -->
-        <section aria-label="10 câu trắc nghiệm điền từ" class="flex flex-col gap-4">
-            <div class="flex items-center justify-between">
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
-                    data-design-text-token="title-lg">Chọn đáp án cho 10 chỗ trống</h3>
-                <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                    data-design-text-token="label-md">Câu 1 — 10</span>
+                class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface leading-loose text-pretty">
+                <!-- Rendered with inline dropdowns (1) ... (10) -->
             </div>
 
-            <div id="questions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- 10 MCQ cards rendered dynamically -->
-            </div>
+            <div class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="btn-check-reading" data-component-id="button-primary" data-component-type="button"
+                        data-component-variant="primary" type="button"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                        <span data-design-text-token="label-lg">Kiểm tra đáp án</span>
+                    </button>
 
-            <div class="pt-2 flex flex-wrap items-center gap-3">
-                <button id="btn-check-reading" data-component-id="button-primary" data-component-type="button"
-                    data-component-variant="primary" type="button"
-                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-                    <span data-design-text-token="label-lg">Kiểm tra đáp án</span>
-                </button>
+                    <button id="btn-reset-reading" data-component-id="button-secondary" data-component-type="button"
+                        data-component-variant="secondary" type="button"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+                        <span data-design-text-token="label-lg">Làm lại bài này</span>
+                    </button>
+                </div>
 
-                <button id="btn-reset-reading" data-component-id="button-secondary" data-component-type="button"
-                    data-component-variant="secondary" type="button"
-                    class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
-                    <span data-design-text-token="label-lg">Làm lại bài này</span>
-                </button>
+                <span id="reading-feedback-summary" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
             </div>
         </section>
 
@@ -338,7 +338,7 @@
 
     <footer
         class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
-        <div class="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
+        <div class="w-full max-w-[1600px] mx-auto px-4 lg:px-8 py-5 flex items-center justify-between gap-4">
             <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
                 data-design-text-token="label-md">Luyện Tiếng Anh — Không gian tự học đơn giản</span>
             <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
@@ -347,7 +347,6 @@
     </footer>
 
     <script>
-        // Nguồn bài đọc (có thể tự cập nhật thêm bài vào mảng READING_SOURCE)
         const READING_SOURCE = [
             {
                 id: 'r1',
@@ -411,40 +410,45 @@
             });
 
             renderReadingPassage(words);
-            renderQuestionsGrid();
             document.getElementById('reading-score-badge').classList.add('hidden');
+            document.getElementById('reading-feedback-summary').textContent = '';
+        }
+
+        function resetSelectVisuals(selectEl) {
+            selectEl.dataset.correctAnswer = '';
+            const hintSpan = selectEl.parentElement?.querySelector('.inline-answer-hint');
+            if (hintSpan) hintSpan.remove();
+            selectEl.classList.remove(
+                'border-success', 'bg-success-container', 'text-on-success-container',
+                'border-light-error', 'bg-light-error-container', 'text-light-on-error-container'
+            );
+            selectEl.classList.add(
+                'bg-light-surface-container-low', 'dark:bg-dark-surface-container',
+                'border-light-outline-variant', 'dark:border-dark-outline-variant',
+                'text-light-on-surface', 'dark:text-dark-on-surface'
+            );
         }
 
         function renderReadingPassage(words) {
             const map = new Map(currentQuestions.map(q => [q.wordIndex, q]));
+            const letters = ['A', 'B', 'C', 'D'];
+
             const html = words.map((word, idx) => {
                 const q = map.get(idx);
-                if (!q) return word;
+                if (!q) return `<span>${word}</span>`;
                 const trailing = word.match(/[.,!?;:]+$/)?.[0] || '';
-                return `<span class="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-mono text-body-md font-bold">(${q.num}) ______</span>${trailing}`;
-            }).join(' ');
-            document.getElementById('reading-passage-body').innerHTML = html;
-        }
+                const optionsHtml = q.options
+                    .map((opt, oIdx) => `<option value="${opt}">${letters[oIdx]}. ${opt}</option>`)
+                    .join('');
 
-        function renderQuestionsGrid() {
-            const grid = document.getElementById('questions-grid');
-            const letters = ['A', 'B', 'C', 'D'];
-            grid.innerHTML = currentQuestions.map(q => `
-        <div class="question-card rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-3" data-q="${q.num}">
-          <div class="flex items-center justify-between">
-            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Chỗ trống (${q.num})</span>
-            <span class="q-status font-label text-label-md hidden"></span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            ${q.options.map((opt, idx) => `
-              <label class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer hover:border-light-primary transition-colors duration-state-change">
-                <input type="radio" name="q-${q.num}" value="${opt}" class="text-light-primary focus:ring-light-primary">
-                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><strong class="font-mono text-label-md mr-1">${letters[idx]}.</strong>${opt}</span>
-              </label>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
+                return `<span class="inline-cloze-wrap inline-flex items-center gap-1 mx-1 my-0.5 align-baseline"><span class="font-mono text-label-md px-1.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">${q.num}</span><select data-q="${q.num}" aria-label="Chọn đáp án chỗ trống số ${q.num}" class="inline-cloze-select rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary focus:outline-none"><option value="">-- chọn --</option>${optionsHtml}</select>${trailing}</span>`;
+            }).join(' ');
+
+            document.getElementById('reading-passage-body').innerHTML = html;
+
+            document.querySelectorAll('.inline-cloze-select').forEach(sel => {
+                sel.addEventListener('change', () => resetSelectVisuals(sel));
+            });
         }
 
         function updateReadingTabs() {
@@ -470,29 +474,48 @@
 
         document.getElementById('btn-check-reading').addEventListener('click', () => {
             let score = 0;
+            const wrongItems = [];
+
             currentQuestions.forEach(q => {
-                const card = document.querySelector(`.question-card[data-q="${q.num}"]`);
-                const checked = card.querySelector(`input[name="q-${q.num}"]:checked`);
-                const status = card.querySelector('.q-status');
-                status.classList.remove('hidden', 'text-success', 'text-light-error');
-                if (checked && checked.value === q.answer) {
+                const sel = document.querySelector(`.inline-cloze-select[data-q="${q.num}"]`);
+                if (!sel) return;
+                resetSelectVisuals(sel);
+                sel.classList.remove(
+                    'bg-light-surface-container-low', 'dark:bg-dark-surface-container',
+                    'border-light-outline-variant', 'dark:border-dark-outline-variant',
+                    'text-light-on-surface', 'dark:text-dark-on-surface'
+                );
+
+                if (sel.value === q.answer) {
                     score++;
-                    status.textContent = 'Đúng';
-                    status.classList.add('text-success');
+                    sel.classList.add('border-success', 'bg-success-container', 'text-on-success-container', 'font-bold');
                 } else {
-                    status.textContent = `Đáp án: ${q.answer}`;
-                    status.classList.add('text-light-error');
+                    sel.classList.add('border-light-error', 'bg-light-error-container', 'text-light-on-error-container');
+                    const hint = document.createElement('span');
+                    hint.className = 'inline-answer-hint font-mono text-label-md px-1.5 py-0.5 rounded bg-success-container text-on-success-container';
+                    hint.textContent = `→ ${q.answer}`;
+                    sel.insertAdjacentElement('afterend', hint);
+                    wrongItems.push(`(${q.num}): ${q.answer}`);
                 }
             });
+
             const badge = document.getElementById('reading-score-badge');
-            badge.textContent = `Đúng ${score}/10`;
+            badge.textContent = `Đúng ${score}/${currentQuestions.length}`;
             badge.classList.remove('hidden');
+
+            const summary = document.getElementById('reading-feedback-summary');
+            summary.textContent = wrongItems.length === 0
+                ? 'Tuyệt vời! Bạn đã chọn đúng cả 10 chỗ trống.'
+                : `Đáp án các ô chưa đúng: ${wrongItems.join(' · ')}`;
         });
 
         document.getElementById('btn-reset-reading').addEventListener('click', () => {
-            document.querySelectorAll('#questions-grid input[type="radio"]').forEach(r => r.checked = false);
-            document.querySelectorAll('.q-status').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.inline-cloze-select').forEach(sel => {
+                sel.value = '';
+                resetSelectVisuals(sel);
+            });
             document.getElementById('reading-score-badge').classList.add('hidden');
+            document.getElementById('reading-feedback-summary').textContent = '';
         });
 
         // Theme toggle logic
@@ -519,7 +542,7 @@
                 const data = await res.json();
 
                 if (Array.isArray(data) && data.length > 0 && typeof READING_SOURCE !== 'undefined') {
-                    READING_SOURCE.length = 0; // Xóa dữ liệu mẫu cũ trong mảng
+                    READING_SOURCE.length = 0;
                     data.forEach((item, idx) => {
                         READING_SOURCE.push({
                             id: item.id || `r${idx + 1}`,
@@ -539,7 +562,6 @@
 
         loadReadingFromJson();
     </script>
-
 
 </body>
 

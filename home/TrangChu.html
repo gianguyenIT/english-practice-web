@@ -150,10 +150,10 @@
         if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet">
     <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
         rel="stylesheet">
     <style>
         .material-symbols-outlined {
@@ -177,7 +177,7 @@
     <!-- Shared Top Navigation Shell -->
     <header
         class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
-        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-3">
+        <div class="w-full max-w-[1600px] mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="TrangChu.html"
                 class="flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded shrink-0">
                 <span
@@ -219,10 +219,10 @@
         </div>
     </header>
 
-    <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-10 flex flex-col gap-10">
+    <main class="flex-1 w-full max-w-[1600px] mx-auto px-4 lg:px-8 py-10 flex flex-col gap-10">
 
         <!-- Focused Intro -->
-        <section class="flex flex-col gap-3 max-w-prose">
+        <section class="flex flex-col gap-3">
             <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance"
                 data-design-text-token="display-lg">
                 Ôn tập tiếng Anh mỗi ngày
@@ -239,7 +239,7 @@
             <!-- Listening Module Card -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
                 class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div class="flex flex-col gap-2 max-w-xl">
+                <div class="flex flex-col gap-2">
                     <div class="flex items-center gap-2.5">
                         <span
                             class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
@@ -350,7 +350,7 @@
             <!-- Writing Module Card -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
                 class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div class="flex flex-col gap-2 max-w-xl">
+                <div class="flex flex-col gap-2">
                     <div class="flex items-center gap-2.5">
                         <span
                             class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
@@ -393,7 +393,7 @@
 
     <footer
         class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
-        <div class="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
+        <div class="w-full max-w-[1600px] mx-auto px-4 lg:px-8 py-5 flex items-center justify-between gap-4">
             <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
                 data-design-text-token="label-md">Luyện Tiếng Anh — Không gian tự học đơn giản</span>
             <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
