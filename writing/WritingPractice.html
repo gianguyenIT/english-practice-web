@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing — Luyện viết & Bắt lỗi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#D97707',
+            'success': '#1B5E3F',
+            'on-success': '#FFFFFF',
+            'success-container': '#CEE9D6',
+            'on-success-container': '#082014',
+            'warning': '#B56100',
+            'on-warning': '#060606',
+            'warning-container': '#FFDCC3',
+            'on-warning-container': '#2F1500',
+            'light-primary': '#00452A',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1B5E3F',
+            'light-on-primary-container': '#93D5AE',
+            'light-secondary': '#4C6454',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#CBE6D3',
+            'light-on-secondary-container': '#082014',
+            'light-tertiary': '#5E3000',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#804300',
+            'light-on-tertiary-container': '#FFB87E',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F8FAF5',
+            'light-on-background': '#191C1A',
+            'light-surface': '#F8FAF5',
+            'light-surface-dim': '#D8DBD6',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F2F4EF',
+            'light-surface-container': '#ECEFEA',
+            'light-surface-container-high': '#E6E9E4',
+            'light-surface-container-highest': '#E1E3DE',
+            'light-on-surface': '#191C1A',
+            'light-surface-variant': '#DBE5DC',
+            'light-on-surface-variant': '#404942',
+            'light-outline': '#707972',
+            'light-outline-variant': '#BFC9C0',
+            'light-inverse-surface': '#2E312E',
+            'light-inverse-on-surface': '#EFF1ED',
+            'light-inverse-primary': '#93D5AE',
+            'dark-primary': '#93D5AE',
+            'dark-on-primary': '#003822',
+            'dark-primary-container': '#1B5E3F',
+            'dark-on-primary-container': '#93D5AE',
+            'dark-secondary': '#B2CDBA',
+            'dark-on-secondary': '#1E3528',
+            'dark-secondary-container': '#344C3E',
+            'dark-on-secondary-container': '#CEE9D6',
+            'dark-tertiary': '#FFB77D',
+            'dark-on-tertiary': '#4D2600',
+            'dark-tertiary-container': '#804300',
+            'dark-on-tertiary-container': '#FFB87E',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#111412',
+            'dark-on-background': '#E1E3DE',
+            'dark-surface': '#111412',
+            'dark-surface-dim': '#111412',
+            'dark-surface-bright': '#363A37',
+            'dark-surface-container-lowest': '#0B0F0C',
+            'dark-surface-container-low': '#191C1A',
+            'dark-surface-container': '#1D201E',
+            'dark-surface-container-high': '#272B28',
+            'dark-surface-container-highest': '#323633',
+            'dark-on-surface': '#E1E3DE',
+            'dark-surface-variant': '#404942',
+            'dark-on-surface-variant': '#BFC9C0',
+            'dark-outline': '#8A938B',
+            'dark-outline-variant': '#404942',
+            'dark-inverse-surface': '#E1E3DE',
+            'dark-inverse-on-surface': '#2E312E',
+            'dark-inverse-primary': '#296A4A',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '6px',
+            'md': '8px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Space Grotesk"', 'sans-serif'],
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'title': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .essay-paragraphs p + p {
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col transition-colors duration-state-change">
+
+  <!-- Shared Top Navigation Shell -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-3">
+      <a href="../home/TrangChu.html" class="flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded shrink-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+        </span>
+        <span class="hidden sm:inline font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Luyện Tiếng Anh</span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Điều hướng chính" class="flex items-center gap-1 sm:gap-1.5">
+          <a href="../home/TrangChu.html" class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">Trang chủ</a>
+          <a href="../listening/ListeningPractice.html" class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">Listening</a>
+          <a href="../reading/ReadingPractice.html" class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">Reading</a>
+          <a href="WritingPractice.html" aria-current="page" class="px-2.5 sm:px-3 py-1.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change">Writing</a>
+        </nav>
+
+        <button id="btn-theme-toggle" type="button" aria-label="Chuyển giao diện sáng hoặc tối" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          <span id="theme-label" class="hidden md:inline">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-8 flex flex-col gap-6">
+
+    <!-- Page Header & Random Prompt Button -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Writing: Viết luận & Bắt lỗi</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Dùng phím tắt ngay khi gõ để mở gợi ý mà không cần dùng chuột.
+        </p>
+      </div>
+      <button id="btn-random-essay" type="button" class="shrink-0 self-start sm:self-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shuffle</span>
+        <span>Chọn đề ngẫu nhiên</span>
+      </button>
+    </section>
+
+    <!-- Selected Essay Prompt Card -->
+    <section aria-label="Đề bài luận được chọn" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary/30 dark:border-dark-primary/40 p-6 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary dark:text-dark-primary tracking-wide uppercase">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_quote</span>
+          <span>Đề bài luận</span>
+        </span>
+        <span id="essay-index-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-label-md">Đề #1 / 3</span>
+      </div>
+      <h2 id="essay-prompt-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+        Đang tải đề bài...
+      </h2>
+    </section>
+
+    <!-- 3 Hint & Sample Action Pills + Keyboard Shortcuts Badges -->
+    <section aria-label="Công cụ gợi ý và bài mẫu" class="flex flex-wrap items-center gap-3">
+      <button id="btn-vi-hint" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-warning-container text-on-warning-container border border-warning/40 font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+        <span>Gợi ý Tiếng Việt</span>
+        <kbd class="px-1.5 py-0.5 rounded bg-black/10 font-mono text-label-md">Alt+V</kbd>
+      </button>
+
+      <button id="btn-en-hint" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary/30 dark:border-dark-primary/30 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_fix_high</span>
+        <span>Gợi ý Tiếng Anh</span>
+        <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono text-label-md">Alt+E / Tab</kbd>
+      </button>
+
+      <button id="btn-toggle-sample" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+        <span>Xem / Ẩn bài mẫu</span>
+        <kbd class="px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-label-md">Alt+S</kbd>
+      </button>
+    </section>
+
+    <!-- Rich Vietnamese Sentence-by-Sentence Hint Panel -->
+    <section id="vi-hint-panel" aria-label="Gợi ý nghĩa Tiếng Việt từng câu" class="hidden rounded-md bg-warning-container/60 dark:bg-dark-tertiary-container/30 border border-warning/40 dark:border-dark-tertiary/40 p-5 flex flex-col gap-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-on-warning-container dark:text-dark-tertiary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+          <h3 class="font-headline text-title-md">Gợi ý nghĩa Tiếng Việt (từng câu)</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="vi-sentence-counter" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-label-md font-bold">0/0 câu</span>
+          <button id="btn-reveal-next-vi" type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-warning/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            + Câu tiếp theo (Alt+V)
+          </button>
+          <button id="btn-hide-vi" type="button" class="px-2 py-1 rounded text-on-warning-container dark:text-dark-tertiary font-label text-label-md underline">
+            Ẩn
+          </button>
+        </div>
+      </div>
+
+      <ol id="vi-sentences-list" class="flex flex-col gap-2.5"></ol>
+    </section>
+
+    <!-- Rich English Next-Word Hint Strip (2-step reveal) -->
+    <section id="en-hint-panel" aria-label="Gợi ý từ Tiếng Anh tiếp theo" class="hidden rounded-md bg-light-secondary-container/70 dark:bg-dark-secondary-container/40 border border-light-primary/30 dark:border-dark-primary/30 p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-light-on-secondary-container dark:text-dark-on-secondary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_fix_high</span>
+          <h3 class="font-headline text-title-md">Gợi ý Tiếng Anh (theo tiến độ đang gõ)</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-insert-next-word" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+            <span>Chèn từ này</span>
+            <kbd class="px-1 rounded bg-white/20 font-mono text-[11px]">Alt+I</kbd>
+          </button>
+          <button id="btn-hide-en" type="button" class="px-2 py-1 rounded text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md underline">
+            Ẩn
+          </button>
+        </div>
+      </div>
+
+      <div id="en-hint-status" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="next-word-preview" class="px-3.5 py-1.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-primary/40 dark:border-dark-primary/40 font-mono text-title-md text-light-primary dark:text-dark-primary font-bold tracking-wider"></span>
+        <span id="en-hint-subnote" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+      </div>
+    </section>
+
+    <!-- User Essay Input Card -->
+    <section aria-label="Khung nhập bài luận" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <label for="essay-textarea" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Nhập lại bài luận của bạn</label>
+        <span id="word-counter" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 từ</span>
+      </div>
+
+      <textarea id="essay-textarea" rows="9" placeholder="Nhập lại bài luận tiếng Anh của bạn tại đây... (Bấm Alt+V gợi ý tiếng Việt, Alt+E hoặc Tab gợi ý từ tiếng Anh, Ctrl+Enter kiểm tra lỗi)" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-4 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-high focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary focus:outline-none leading-relaxed"></textarea>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-check-writing" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span>Kiểm tra & Bắt lỗi</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-white/20 font-mono text-label-md">Ctrl+Enter</kbd>
+        </button>
+
+        <button id="btn-clear-writing" type="button" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface underline">
+          Xóa viết lại
+        </button>
+      </div>
+    </section>
+
+    <!-- Diff Comparison Result Panel -->
+    <section id="diff-result-panel" aria-label="Kết quả đối chiếu bài mẫu" class="hidden rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Kết quả bắt lỗi so với bài mẫu</h3>
+        <div class="flex items-center gap-2">
+          <span id="accuracy-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-mono text-label-md">Chính xác: 0%</span>
+          <span id="error-count-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-mono text-label-md">0 lỗi</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-label-md font-label">
+        <span class="inline-flex items-center gap-1.5 text-light-on-surface dark:text-dark-on-surface"><span class="w-3 h-3 rounded-sm bg-light-error-container border border-light-error inline-block"></span> Từ sai / dư</span>
+        <span class="inline-flex items-center gap-1.5 text-light-on-surface dark:text-dark-on-surface"><span class="w-3 h-3 rounded-sm bg-warning-container border border-warning inline-block"></span> Từ bị thiếu (cần thêm)</span>
+      </div>
+
+      <div id="diff-output" class="essay-paragraphs font-body text-body-lg leading-loose text-light-on-surface dark:text-dark-on-surface bg-light-surface-container-low dark:bg-dark-surface-container p-5 rounded border border-light-outline-variant dark:border-dark-outline-variant"></div>
+    </section>
+
+    <!-- Distinctive Sample Essay Panel (Hidden by default) -->
+    <section id="sample-essay-panel" aria-label="Bài luận mẫu" class="hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-2 text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          <h3 class="font-headline text-title-md">Bài luận mẫu</h3>
+        </div>
+        <span id="sample-word-count" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">0 từ</span>
+      </div>
+      <div id="sample-essay-text" class="essay-paragraphs font-body text-body-lg text-light-on-surface dark:text-dark-on-surface leading-relaxed text-pretty"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+    <div class="max-w-4xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+      <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Phím tắt: Alt+V (Gợi ý Việt) · Alt+E / Tab (Gợi ý Anh) · Alt+I (Chèn từ) · Alt+S (Bài mẫu) · Ctrl+Enter (Chấm bài)</span>
+      <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Listening · Reading · Writing</span>
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_ESSAYS = [
+      {
+        id: 'W01',
+        topic: 'People have different ways of escaping the stress and difficulties of modern life. What do you think are the best ways of reducing stress?',
+        sample: 'Modern life brings relentless pressures from demanding workloads, financial obligations, and constant digital connectivity.\n\nI believe the most effective ways to alleviate stress are regular physical exercise and digital detachment, as these methods restore equilibrium.',
+        vietnamese: 'Cuộc sống hiện đại mang đến những áp lực không ngừng nghỉ từ khối lượng công việc nặng nề, các nghĩa vụ tài chính và sự kết nối kỹ thuật số liên tục.\n\nTheo tôi, cách hiệu quả nhất để giảm bớt căng thẳng chính là tập thể dục thường xuyên và tạm rời xa các thiết bị kỹ thuật số, bởi những phương pháp này giúp khôi phục sự cân bằng cho bản thân.'
+      }
+    ];
+
+    let essays = [];
+    let currentEssayIndex = 0;
+    let revealedViCount = 0;
+    let viSentencesList = [];
+
+    // Trạng thái gợi ý Tiếng Anh (2 bước trên cùng vị trí từ)
+    let lastHintWordIndex = null;
+    let revealFullHint = false;
+    let currentTargetWord = '';
+
+    const textarea = document.getElementById('essay-textarea');
+
+    async function loadEssays() {
+      try {
+        const res = await fetch('../data/writing.json');
+        if (!res.ok) throw new Error('Cannot load JSON');
+        const data = await res.json();
+        essays = Array.isArray(data) && data.length > 0 ? data : FALLBACK_ESSAYS;
+      } catch (e) {
+        essays = FALLBACK_ESSAYS;
+      }
+      pickRandomEssay();
+    }
+
+    function tokenize(text) {
+      return text.trim().split(/\s+/).filter(Boolean);
+    }
+
+    function normalizeWord(w) {
+      return w.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '').toLowerCase();
+    }
+
+    // Chỉ tính chữ cái cho dấu "_" và giữ dấu phẩy nếu có
+    function formatMaskedWord(rawWord) {
+      const hasComma = rawWord.includes(',');
+      const lettersOnly = rawWord.replace(/[^a-zA-Z]/g, '');
+      if (lettersOnly.length === 0) return rawWord;
+      const firstChar = lettersOnly[0];
+      const underscores = '_'.repeat(Math.max(0, lettersOnly.length - 1));
+      return `${firstChar}${underscores}${hasComma ? ',' : ''}`;
+    }
+
+    function renderParagraphs(text) {
+      return (text || '')
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean)
+        .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+        .join('');
+    }
+
+    function parseViSentences(viText) {
+      if (!viText || !viText.trim()) return [];
+      return viText
+        .split(/\n\s*\n|(?<=[.!?…])\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function renderViHints() {
+      const total = viSentencesList.length;
+      const shown = Math.min(revealedViCount, total);
+      document.getElementById('vi-sentence-counter').textContent = `${shown}/${total} câu`;
+      const list = document.getElementById('vi-sentences-list');
+      if (total === 0) {
+        list.innerHTML = `<li class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Chưa có bản dịch tiếng Việt cho bài viết này.</li>`;
+        return;
+      }
+      list.innerHTML = viSentencesList.slice(0, shown).map((s, idx) => `
+        <li class="rounded bg-light-surface-container-lowest/80 dark:bg-dark-surface-container/80 border border-warning/30 px-3.5 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+          <strong class="font-headline text-on-warning-container dark:text-dark-tertiary mr-1.5">Câu ${idx + 1}:</strong>${s}
+        </li>
+      `).join('');
+    }
+
+    function triggerVietnameseHint() {
+      const panel = document.getElementById('vi-hint-panel');
+      panel.classList.remove('hidden');
+      if (revealedViCount < viSentencesList.length) {
+        revealedViCount++;
+      }
+      renderViHints();
+    }
+
+    function triggerEnglishHint() {
+      const essay = essays[currentEssayIndex];
+      if (!essay) return;
+
+      const panel = document.getElementById('en-hint-panel');
+      const statusEl = document.getElementById('en-hint-status');
+      const previewEl = document.getElementById('next-word-preview');
+      const subnoteEl = document.getElementById('en-hint-subnote');
+
+      panel.classList.remove('hidden');
+
+      const sampleWords = tokenize(essay.sample);
+      const userWords = tokenize(textarea.value);
+
+      let targetIndex = 0;
+      let isMismatch = false;
+
+      while (targetIndex < sampleWords.length && targetIndex < userWords.length) {
+        if (normalizeWord(userWords[targetIndex]) === normalizeWord(sampleWords[targetIndex])) {
+          targetIndex++;
+        } else {
+          isMismatch = true;
+          break;
+        }
+      }
+
+      if (targetIndex >= sampleWords.length && !isMismatch) {
+        lastHintWordIndex = null;
+        revealFullHint = false;
+        currentTargetWord = '';
+        statusEl.innerHTML = `<span class="text-success font-bold">Bạn đã viết khớp tới hết bài mẫu!</span>`;
+        previewEl.textContent = 'Hoàn thành';
+        subnoteEl.textContent = '';
+        return;
+      }
+
+      if (lastHintWordIndex === targetIndex) {
+        revealFullHint = true;
+      } else {
+        lastHintWordIndex = targetIndex;
+        revealFullHint = false;
+      }
+
+      currentTargetWord = sampleWords[targetIndex];
+      const displayWord = revealFullHint ? currentTargetWord : formatMaskedWord(currentTargetWord);
+
+      statusEl.innerHTML = isMismatch
+        ? `<span class="text-light-error dark:text-dark-error font-bold">Đang lệch tại từ thứ ${targetIndex + 1}</span> (đang gõ: "<code>${userWords[targetIndex]}</code>") — từ đúng cần viết:`
+        : `Từ tiếp theo cần viết (từ thứ ${targetIndex + 1}):`;
+
+      previewEl.textContent = displayWord;
+      subnoteEl.textContent = revealFullHint
+        ? 'Đã mở toàn bộ từ (bấm Alt+I để chèn nhanh).'
+        : 'Bấm Alt+E (hoặc Tab) thêm lần nữa để hiện đầy đủ từ này.';
+    }
+
+    function insertCurrentHintWord() {
+      if (!currentTargetWord) {
+        triggerEnglishHint();
+      }
+      if (!currentTargetWord) return;
+
+      const essay = essays[currentEssayIndex];
+      const sampleWords = tokenize(essay.sample);
+      const userWords = tokenize(textarea.value);
+
+      // Nếu đang có từ gõ sai ở cuối thì thay thế từ sai đó bằng từ đúng
+      if (lastHintWordIndex !== null && lastHintWordIndex < userWords.length) {
+        userWords[lastHintWordIndex] = sampleWords[lastHintWordIndex];
+        textarea.value = userWords.join(' ') + ' ';
+      } else {
+        textarea.value = textarea.value.trim()
+          ? `${textarea.value.trim()} ${currentTargetWord} `
+          : `${currentTargetWord} `;
+      }
+
+      lastHintWordIndex = null;
+      revealFullHint = false;
+      textarea.dispatchEvent(new Event('input'));
+      textarea.focus();
+    }
+
+    function toggleSamplePanel() {
+      document.getElementById('sample-essay-panel').classList.toggle('hidden');
+    }
+
+    function pickRandomEssay() {
+      currentEssayIndex = Math.floor(Math.random() * essays.length);
+      const essay = essays[currentEssayIndex];
+      viSentencesList = parseViSentences(essay.vietnamese);
+      revealedViCount = 0;
+      lastHintWordIndex = null;
+      revealFullHint = false;
+      currentTargetWord = '';
+
+      document.getElementById('essay-index-badge').textContent = `Đề #${currentEssayIndex + 1} / ${essays.length}`;
+      document.getElementById('essay-prompt-title').textContent = essay.topic || essay.prompt;
+      document.getElementById('sample-essay-text').innerHTML = renderParagraphs(essay.sample);
+      document.getElementById('sample-word-count').textContent = `${tokenize(essay.sample).length} từ`;
+
+      textarea.value = '';
+      document.getElementById('word-counter').textContent = '0 từ';
+      document.getElementById('vi-hint-panel').classList.add('hidden');
+      document.getElementById('en-hint-panel').classList.add('hidden');
+      document.getElementById('sample-essay-panel').classList.add('hidden');
+      document.getElementById('diff-result-panel').classList.add('hidden');
+      renderViHints();
+    }
+
+    function diffWords(sampleWords, userWords) {
+      const m = sampleWords.length;
+      const n = userWords.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (sampleWords[i - 1].toLowerCase() === userWords[j - 1].toLowerCase()) {
+            dp[i][j] = dp[i - 1][j - 1] + 1;
+          } else {
+            dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+          }
+        }
+      }
+      const ops = [];
+      let i = m, j = n;
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && sampleWords[i - 1].toLowerCase() === userWords[j - 1].toLowerCase()) {
+          ops.unshift({ type: 'same', word: userWords[j - 1] });
+          i--; j--;
+        } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
+          ops.unshift({ type: 'extra', word: userWords[j - 1] });
+          j--;
+        } else {
+          ops.unshift({ type: 'missing', word: sampleWords[i - 1] });
+          i--;
+        }
+      }
+      return ops;
+    }
+
+    function checkWriting() {
+      const essay = essays[currentEssayIndex];
+      const sampleWords = tokenize(essay.sample);
+      const userWords = tokenize(textarea.value);
+      const ops = diffWords(sampleWords, userWords);
+
+      let matches = 0;
+      let errors = 0;
+      const html = ops.map(op => {
+        if (op.type === 'same') {
+          matches++;
+          return `<span>${op.word}</span>`;
+        }
+        errors++;
+        if (op.type === 'extra') {
+          return `<span class="px-1 rounded bg-light-error-container text-light-on-error-container line-through">${op.word}</span>`;
+        }
+        return `<span class="px-1 rounded bg-warning-container text-on-warning-container underline">${op.word}</span>`;
+      }).join(' ');
+
+      const accuracy = sampleWords.length ? Math.round((matches / sampleWords.length) * 100) : 0;
+      document.getElementById('accuracy-badge').textContent = `Chính xác: ${accuracy}%`;
+      document.getElementById('error-count-badge').textContent = `${errors} lỗi`;
+      document.getElementById('diff-output').innerHTML = html || '<span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Bạn chưa nhập nội dung bài viết.</span>';
+      document.getElementById('diff-result-panel').classList.remove('hidden');
+    }
+
+    // Gắn sự kiện click nút
+    textarea.addEventListener('input', () => {
+      const count = tokenize(textarea.value).length;
+      document.getElementById('word-counter').textContent = `${count} từ`;
+    });
+
+    document.getElementById('btn-random-essay').addEventListener('click', pickRandomEssay);
+    document.getElementById('btn-vi-hint').addEventListener('click', triggerVietnameseHint);
+    document.getElementById('btn-reveal-next-vi').addEventListener('click', triggerVietnameseHint);
+    document.getElementById('btn-hide-vi').addEventListener('click', () => {
+      document.getElementById('vi-hint-panel').classList.add('hidden');
+    });
+
+    document.getElementById('btn-en-hint').addEventListener('click', triggerEnglishHint);
+    document.getElementById('btn-insert-next-word').addEventListener('click', insertCurrentHintWord);
+    document.getElementById('btn-hide-en').addEventListener('click', () => {
+      document.getElementById('en-hint-panel').classList.add('hidden');
+    });
+
+    document.getElementById('btn-toggle-sample').addEventListener('click', toggleSamplePanel);
+    document.getElementById('btn-check-writing').addEventListener('click', checkWriting);
+
+    document.getElementById('btn-clear-writing').addEventListener('click', () => {
+      textarea.value = '';
+      lastHintWordIndex = null;
+      revealFullHint = false;
+      currentTargetWord = '';
+      document.getElementById('word-counter').textContent = '0 từ';
+      document.getElementById('diff-result-panel').classList.add('hidden');
+      document.getElementById('en-hint-panel').classList.add('hidden');
+      textarea.focus();
+    });
+
+    // Hệ thống phím tắt toàn trang Writing
+    document.addEventListener('keydown', (e) => {
+      // Alt + V: Gợi ý Tiếng Việt từng câu
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyV') {
+        e.preventDefault();
+        triggerVietnameseHint();
+        return;
+      }
+
+      // Alt + E: Gợi ý Tiếng Anh (lần 1 ẩn ký tự, lần 2 hiện full)
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyE') {
+        e.preventDefault();
+        triggerEnglishHint();
+        return;
+      }
+
+      // Alt + I: Chèn từ gợi ý hiện tại vào bài viết
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyI') {
+        e.preventDefault();
+        insertCurrentHintWord();
+        return;
+      }
+
+      // Alt + S: Xem / Ẩn bài mẫu
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyS') {
+        e.preventDefault();
+        toggleSamplePanel();
+        return;
+      }
+
+      // Ctrl + Enter (hoặc Cmd + Enter): Kiểm tra & Bắt lỗi
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        checkWriting();
+        return;
+      }
+
+      // Phím Tab khi đang gõ trong ô textarea -> kích hoạt Gợi ý Tiếng Anh nhanh
+      if (e.key === 'Tab' && !e.shiftKey && !e.altKey && !e.ctrlKey && document.activeElement === textarea) {
+        e.preventDefault();
+        triggerEnglishHint();
+      }
+    });
+
+    // Theme toggle logic
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      document.getElementById('theme-label').textContent = isDark ? 'Sáng' : 'Tối';
+    }
+    try {
+      const saved = localStorage.getItem('study_theme');
+      if (saved === 'dark') applyTheme('dark');
+    } catch (e) {}
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('study_theme', next); } catch (e) {}
+    });
+
+    loadEssays();
+  </script>
+</body>
+</html>
