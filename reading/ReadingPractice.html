@@ -98,15 +98,6 @@
                         'lg': '12px',
                         'full': '9999px',
                     },
-                    spacing: {
-                        'gutter-xs': '4px',
-                        'gutter-sm': '8px',
-                        'gutter-md': '16px',
-                        'gutter-lg': '24px',
-                        'gutter-xl': '32px',
-                        'section': '48px',
-                        'page-margin': '32px',
-                    },
                     fontFamily: {
                         'display': ['"Space Grotesk"', 'sans-serif'],
                         'headline': ['"Space Grotesk"', 'sans-serif'],
@@ -116,38 +107,20 @@
                         'mono': ['"Space Mono"', 'monospace'],
                     },
                     fontSize: {
-                        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-                        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
                         'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
                         'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
                         'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
                         'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
                         'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
                         'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
                         'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
-                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
-                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
                     },
                     transitionDuration: {
                         'state-change': '120ms',
-                        'surface-enter': '200ms',
-                        'surface-exit': '150ms',
-                    },
-                    transitionDelay: {
-                        'state-change': '0ms',
-                        'surface-enter': '0ms',
-                        'surface-exit': '0ms',
-                    },
-                    transitionTimingFunction: {
-                        'state-change': 'ease-out',
-                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
                     },
                 },
             },
         };
-        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </script>
     <link
         href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
@@ -167,6 +140,7 @@
             direction: ltr;
             vertical-align: middle;
         }
+
         .inline-cloze-select {
             padding-top: 0.1rem;
             padding-bottom: 0.1rem;
@@ -179,8 +153,7 @@
 </head>
 
 <body
-    class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex flex-col transition-colors duration-state-change"
-    data-stitch-vh="min-h-[1024px]===min-h-screen">
+    class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col transition-colors duration-state-change">
 
     <!-- Shared Top Navigation Shell -->
     <header
@@ -193,35 +166,28 @@
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
                 </span>
                 <span
-                    class="hidden sm:inline font-headline text-title-md text-light-on-surface dark:text-dark-on-surface"
-                    data-design-text-token="title-md">Luyện Tiếng Anh</span>
+                    class="hidden sm:inline font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Luyện
+                    Tiếng Anh</span>
             </a>
 
             <div class="flex items-center gap-2 sm:gap-3">
                 <nav aria-label="Điều hướng chính" class="flex items-center gap-1 sm:gap-1.5">
                     <a href="../home/TrangChu.html"
-                        class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
-                        <span data-design-text-token="label-lg">Trang chủ</span>
-                    </a>
+                        class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">Trang
+                        chủ</a>
                     <a href="../listening/ListeningPractice.html"
-                        class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
-                        <span data-design-text-token="label-lg">Listening</span>
-                    </a>
+                        class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">Listening</a>
                     <a href="ReadingPractice.html" aria-current="page"
-                        class="px-2.5 sm:px-3 py-1.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change">
-                        <span data-design-text-token="label-lg">Reading</span>
-                    </a>
+                        class="px-2.5 sm:px-3 py-1.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change">Reading</a>
                     <a href="../writing/WritingPractice.html"
-                        class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
-                        <span data-design-text-token="label-lg">Writing</span>
-                    </a>
+                        class="px-2.5 sm:px-3 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">Writing</a>
                 </nav>
 
                 <button id="btn-theme-toggle" type="button" aria-label="Chuyển giao diện sáng hoặc tối"
                     class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change shrink-0">
                     <span id="theme-icon" class="material-symbols-outlined text-title-md"
                         aria-hidden="true">dark_mode</span>
-                    <span id="theme-label" class="hidden md:inline" data-design-text-token="label-md">Tối</span>
+                    <span id="theme-label" class="hidden md:inline">Tối</span>
                 </button>
             </div>
         </div>
@@ -229,120 +195,113 @@
 
     <main class="flex-1 w-full max-w-[1600px] mx-auto px-4 lg:px-8 py-6 flex flex-col gap-5">
 
-        <!-- Sub-mode Bar (Active Cloze + 2 Upcoming Modes) -->
+        <!-- Sub-mode Bar -->
         <section aria-label="Chế độ luyện Reading"
             class="flex flex-wrap items-center gap-2 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
             <span
                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
-                <span data-design-text-token="label-lg">Trắc nghiệm điền từ vào chỗ trống</span>
+                Trắc nghiệm điền từ vào chỗ trống
             </span>
             <span
                 class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg opacity-80">
-                <span data-design-text-token="label-lg">Trắc nghiệm ngữ pháp</span>
+                Trắc nghiệm ngữ pháp
                 <span
-                    class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md"
-                    data-design-text-token="label-md">Sẽ cập nhật sau</span>
+                    class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Sẽ
+                    cập nhật sau</span>
             </span>
             <span
                 class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg opacity-80">
-                <span data-design-text-token="label-lg">Tìm lỗi sai</span>
+                Tìm lỗi sai
                 <span
-                    class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md"
-                    data-design-text-token="label-md">Sẽ cập nhật sau</span>
+                    class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Sẽ
+                    cập nhật sau</span>
             </span>
         </section>
 
         <!-- Page Header & Shuffle Controls -->
         <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="flex flex-col gap-1">
-                <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface"
-                    data-design-text-token="headline-lg">Reading: Điền từ vào chỗ trống</h1>
+                <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Reading: Điền
+                    từ vào chỗ trống</h1>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Đáp án nhiễu được lọc theo cùng dạng từ, độ dài và ngữ cảnh bài đọc để tăng độ khó.
+                </p>
             </div>
-            <button id="btn-shuffle-reading" data-component-id="button-with-icon" data-component-type="button"
-                data-component-variant="with-icon" type="button"
+            <button id="btn-shuffle-reading" type="button"
                 class="shrink-0 self-start sm:self-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">shuffle</span>
-                <span data-design-text-token="label-lg">Đổi 3 bài ngẫu nhiên</span>
+                <span>Đổi 3 bài ngẫu nhiên</span>
             </button>
         </section>
 
         <!-- Passage Tabs + Reshuffle Blanks -->
         <section class="flex flex-wrap items-center justify-between gap-4">
-            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
-                <div id="reading-tablist" role="tablist" aria-label="Chọn bài đọc"
-                    class="inline-flex items-center gap-1 p-1 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-                    <button role="tab" data-index="0" aria-selected="true"
-                        class="px-4 py-1.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-lg border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
-                        <span data-design-text-token="label-lg">Bài 1</span>
-                    </button>
-                    <button role="tab" data-index="1" aria-selected="false"
-                        class="px-4 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
-                        <span data-design-text-token="label-lg">Bài 2</span>
-                    </button>
-                    <button role="tab" data-index="2" aria-selected="false"
-                        class="px-4 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
-                        <span data-design-text-token="label-lg">Bài 3</span>
-                    </button>
-                </div>
+            <div id="reading-tablist" role="tablist" aria-label="Chọn bài đọc"
+                class="inline-flex items-center gap-1 p-1 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <button role="tab" data-index="0" aria-selected="true"
+                    class="px-4 py-1.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-lg border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">Bài
+                    1</button>
+                <button role="tab" data-index="1" aria-selected="false"
+                    class="px-4 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Bài
+                    2</button>
+                <button role="tab" data-index="2" aria-selected="false"
+                    class="px-4 py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Bài
+                    3</button>
             </div>
 
             <div class="flex items-center gap-3">
                 <span id="reading-score-badge"
-                    class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md"
-                    data-design-text-token="label-md">Đúng 0/10</span>
+                    class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Đúng
+                    0/10</span>
                 <button id="btn-reshuffle-reading-blanks" type="button"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">autorenew</span>
-                    <span data-design-text-token="label-md">Đổi vị trí 10 chỗ trống</span>
+                    <span>Đổi vị trí 10 chỗ trống</span>
                 </button>
             </div>
         </section>
 
         <!-- Reading Passage Sheet with Inline Choice Dropdowns -->
-        <section aria-label="Nội dung bài đọc và chọn đáp án tại chỗ" data-component-id="card-elevated"
-            data-component-type="card" data-component-variant="outlined"
+        <section aria-label="Nội dung bài đọc và chọn đáp án tại chỗ"
             class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 sm:p-7 flex flex-col gap-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 id="reading-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
-                    data-design-text-token="title-lg">Bài 1: The Future of Remote Collaboration</h2>
+                <h2 id="reading-title"
+                    class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Bài 1</h2>
                 <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    Chọn đáp án A–D trực tiếp tại ô (1) — (10)
+                    Chọn A–D trực tiếp tại (1) — (10)
                 </span>
             </div>
 
             <div id="reading-passage-body"
                 class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface leading-loose text-pretty">
-                <!-- Rendered with inline dropdowns (1) ... (10) -->
             </div>
 
-            <div class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div
+                class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-3">
-                    <button id="btn-check-reading" data-component-id="button-primary" data-component-type="button"
-                        data-component-variant="primary" type="button"
+                    <button id="btn-check-reading" type="button"
                         class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-                        <span data-design-text-token="label-lg">Kiểm tra đáp án</span>
+                        Kiểm tra đáp án
                     </button>
-
-                    <button id="btn-reset-reading" data-component-id="button-secondary" data-component-type="button"
-                        data-component-variant="secondary" type="button"
+                    <button id="btn-reset-reading" type="button"
                         class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
-                        <span data-design-text-token="label-lg">Làm lại bài này</span>
+                        Làm lại bài này
                     </button>
                 </div>
-
-                <span id="reading-feedback-summary" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+                <span id="reading-feedback-summary"
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
             </div>
         </section>
-
     </main>
 
     <footer
         class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
         <div class="w-full max-w-[1600px] mx-auto px-4 lg:px-8 py-5 flex items-center justify-between gap-4">
-            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                data-design-text-token="label-md">Luyện Tiếng Anh — Không gian tự học đơn giản</span>
-            <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                data-design-text-token="label-md">Listening · Reading · Writing</span>
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Luyện
+                Tiếng Anh — Không gian tự học đơn giản</span>
+            <span
+                class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Listening
+                · Reading · Writing</span>
         </div>
     </footer>
 
@@ -370,11 +329,58 @@
             }
         ];
 
-        const DISTRACTOR_POOL = ['although', 'gradually', 'essential', 'maintain', 'however', 'frequent', 'natural', 'complex', 'directly', 'provide', 'discover', 'balanced', 'consider', 'effective', 'require', 'similar'];
+        // Kho từ nhiễu mở rộng theo từng dạng từ để tăng độ khó (Hard Negatives)
+        const FORM_POOLS = {
+            ing: ['managing', 'negotiating', 'delivering', 'promoting', 'developing', 'maintaining', 'prioritizing', 'evaluating', 'collaborating', 'responding', 'competing', 'reflecting'],
+            ed: ['managed', 'negotiated', 'delivered', 'promoted', 'developed', 'maintained', 'prioritized', 'evaluated', 'overworked', 'discontinued', 'designed', 'examined'],
+            ly: ['gradually', 'constantly', 'directly', 'frequently', 'naturally', 'primarily', 'effectively', 'significantly', 'steadily', 'considerably'],
+            noun_suffix: ['reputation', 'competition', 'specification', 'engagement', 'productivity', 'commute', 'resolution', 'incentive', 'obligation', 'equilibrium', 'distribution'],
+            adj_suffix: ['competitive', 'effective', 'productive', 'feasible', 'sustainable', 'relevant', 'consistent', 'relentless', 'valuable', 'profitable', 'available'],
+            plural: ['colleagues', 'deadlines', 'segments', 'outcomes', 'incentives', 'strategies', 'standards', 'objectives', 'resources', 'approaches'],
+            prep: ['under', 'within', 'beyond', 'across', 'toward', 'despite', 'among', 'during'],
+            base: ['manage', 'negotiate', 'deliver', 'promote', 'develop', 'maintain', 'replace', 'appeal', 'require', 'consider', 'discontinue', 'balance']
+        };
 
         let selectedReadings = [];
         let currentReadingTab = 0;
-        let currentQuestions = []; // [{ num, wordIndex, answer, options }]
+        let currentQuestions = [];
+
+        function detectWordForm(word) {
+            const w = word.toLowerCase();
+            if (['in', 'on', 'at', 'to', 'for', 'from', 'with', 'by', 'of', 'under', 'within', 'beyond', 'across', 'toward', 'despite', 'among', 'during'].includes(w)) {
+                return 'prep';
+            }
+            if (w.endsWith('ly') && w.length >= 5) return 'ly';
+            if (w.endsWith('ing') && w.length >= 5) return 'ing';
+            if (w.endsWith('ed') && w.length >= 4) return 'ed';
+            if (/(tion|sion|ment|ity|ance|ence|ship|hood)$/.test(w)) return 'noun_suffix';
+            if (/(ive|ous|ful|less|able|ible|al|ic)$/.test(w)) return 'adj_suffix';
+            if (w.endsWith('s') && !w.endsWith('ss') && w.length >= 5) return 'plural';
+            return 'base';
+        }
+
+        function buildCorpusCandidates() {
+            const map = new Map(); // lower -> { word, form }
+            const addWord = (raw) => {
+                const clean = raw.replace(/[^a-zA-Z-]/g, '');
+                if (clean.length < 2) return;
+                const key = clean.toLowerCase();
+                if (!map.has(key)) {
+                    map.set(key, { word: clean, form: detectWordForm(clean) });
+                }
+            };
+
+            READING_SOURCE.forEach(item => {
+                (item.text || '').split(/\s+/).forEach(addWord);
+            });
+            Object.entries(FORM_POOLS).forEach(([form, list]) => {
+                list.forEach(w => {
+                    const key = w.toLowerCase();
+                    if (!map.has(key)) map.set(key, { word: w, form });
+                });
+            });
+            return [...map.values()];
+        }
 
         function pick3Readings() {
             selectedReadings = [...READING_SOURCE].sort(() => Math.random() - 0.5).slice(0, 3);
@@ -389,17 +395,16 @@
             const words = passage.text.split(' ');
             const candidates = [];
             words.forEach((w, idx) => {
-                const clean = w.replace(/[^a-zA-Z]/g, '');
-                if (clean.length >= 5) candidates.push({ idx, clean });
+                const clean = w.replace(/[^a-zA-Z-]/g, '');
+                if (clean.length >= 4) candidates.push({ idx, clean });
             });
-            const picked = [...candidates].sort(() => Math.random() - 0.5).slice(0, 10);
+            const picked = [...candidates].sort(() => Math.random() - 0.5).slice(0, Math.min(10, candidates.length));
             picked.sort((a, b) => a.idx - b.idx);
 
+            const corpus = buildCorpusCandidates();
+
             currentQuestions = picked.map((item, i) => {
-                const distractors = [...DISTRACTOR_POOL]
-                    .filter(d => d.toLowerCase() !== item.clean.toLowerCase())
-                    .sort(() => Math.random() - 0.5)
-                    .slice(0, 3);
+                const distractors = buildHardDistractors(item.clean, corpus);
                 const options = [item.clean, ...distractors].sort(() => Math.random() - 0.5);
                 return {
                     num: i + 1,
@@ -414,8 +419,92 @@
             document.getElementById('reading-feedback-summary').textContent = '';
         }
 
+
+        let readingDifficulty = 'hard'; // 'normal' | 'hard' | 'extreme'
+
+        function stemCandidates(word) {
+            const base = word.toLowerCase().replace(/[^a-z]/g, '');
+            if (base.length < 4) return [];
+            const root = base.replace(/(ing|ed|es|s|ly|ment|tion|sion|ity|ance|ence|ive|ous|ful|less|able|ible|al|ic)$/, '');
+            if (root.length < 3) return [];
+
+            const suffixes = ['ing', 'ed', 's', 'ly', 'tion', 'ment', 'ity', 'ive', 'ous', 'al'];
+            const variants = new Set();
+            suffixes.forEach(suf => {
+                if (root.endsWith('e') && ['ing', 'ed', 'ive', 'able', 'ity'].includes(suf)) {
+                    variants.add(root.slice(0, -1) + suf);
+                }
+                variants.add(root + suf);
+            });
+            variants.delete(base);
+            return [...variants];
+        }
+
+        function editDistance(a, b) {
+            const m = a.length, n = b.length;
+            const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+            for (let i = 0; i <= m; i++) dp[i][0] = i;
+            for (let j = 0; j <= n; j++) dp[0][j] = j;
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+                }
+            }
+            return dp[m][n];
+        }
+
+        function buildHardDistractors(answer, corpus) {
+            const ansLower = answer.toLowerCase();
+            const ansForm = detectWordForm(answer);
+            const ansLen = answer.length;
+            const used = new Set([ansLower]);
+            const picked = [];
+
+            // 1. Ở mức hard / extreme, ưu tiên 1 bẫy biến thể cùng gốc nếu có
+            if (readingDifficulty !== 'normal') {
+                const morphPool = stemCandidates(answer).filter(v => !used.has(v) && v.length >= 3);
+                if (morphPool.length > 0) {
+                    const chosen = morphPool[Math.floor(Math.random() * morphPool.length)];
+                    used.add(chosen);
+                    picked.push(chosen);
+                }
+            }
+
+            // 2. Chấm điểm phần còn lại theo độ khớp dạng từ + độ dài + độ gần ký tự
+            const scored = corpus
+                .filter(entry => !used.has(entry.word.toLowerCase()))
+                .map(entry => {
+                    const w = entry.word.toLowerCase();
+                    let score = 0;
+                    if (entry.form === ansForm) score += readingDifficulty === 'extreme' ? 75 : 55;
+                    const lenDiff = Math.abs(w.length - ansLen);
+                    score += Math.max(0, 25 - lenDiff * 6);
+
+                    const dist = editDistance(ansLower, w);
+                    if (dist > 0 && dist <= 3) score += (4 - dist) * 10;
+
+                    // Tránh đáp án nhiễu quá ngắn/lệch hẳn ở mức extreme
+                    if (readingDifficulty === 'extreme' && lenDiff > 3) score -= 25;
+
+                    score += Math.random() * 14;
+                    return { word: entry.word, score };
+                })
+                .sort((a, b) => b.score - a.score);
+
+            for (const item of scored) {
+                const k = item.word.toLowerCase();
+                if (!used.has(k)) {
+                    used.add(k);
+                    picked.push(item.word);
+                }
+                if (picked.length === 3) break;
+            }
+
+            return picked;
+        }
+
         function resetSelectVisuals(selectEl) {
-            selectEl.dataset.correctAnswer = '';
             const hintSpan = selectEl.parentElement?.querySelector('.inline-answer-hint');
             if (hintSpan) hintSpan.remove();
             selectEl.classList.remove(
@@ -486,7 +575,7 @@
                     'text-light-on-surface', 'dark:text-dark-on-surface'
                 );
 
-                if (sel.value === q.answer) {
+                if (sel.value.toLowerCase() === q.answer.toLowerCase()) {
                     score++;
                     sel.classList.add('border-success', 'bg-success-container', 'text-on-success-container', 'font-bold');
                 } else {
@@ -505,7 +594,7 @@
 
             const summary = document.getElementById('reading-feedback-summary');
             summary.textContent = wrongItems.length === 0
-                ? 'Tuyệt vời! Bạn đã chọn đúng cả 10 chỗ trống.'
+                ? 'Tuyệt vời! Bạn đã chọn đúng tất cả chỗ trống.'
                 : `Đáp án các ô chưa đúng: ${wrongItems.join(' · ')}`;
         });
 
@@ -518,7 +607,6 @@
             document.getElementById('reading-feedback-summary').textContent = '';
         });
 
-        // Theme toggle logic
         function applyTheme(theme) {
             const isDark = theme === 'dark';
             document.documentElement.classList.toggle('dark', isDark);
@@ -540,8 +628,7 @@
                 const res = await fetch('../data/reading.json');
                 if (!res.ok) throw new Error('Không đọc được reading.json');
                 const data = await res.json();
-
-                if (Array.isArray(data) && data.length > 0 && typeof READING_SOURCE !== 'undefined') {
+                if (Array.isArray(data) && data.length > 0) {
                     READING_SOURCE.length = 0;
                     data.forEach((item, idx) => {
                         READING_SOURCE.push({
@@ -552,17 +639,13 @@
                     });
                 }
             } catch (err) {
-                console.warn('Dùng dữ liệu mẫu có sẵn do chưa tải được reading.json:', err);
+                console.warn('Dùng dữ liệu mẫu có sẵn:', err);
             }
-
-            if (typeof pick3Readings === 'function') {
-                pick3Readings();
-            }
+            pick3Readings();
         }
 
         loadReadingFromJson();
     </script>
-
 </body>
 
 </html>
